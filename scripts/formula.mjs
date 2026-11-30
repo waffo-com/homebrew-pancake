@@ -23,12 +23,12 @@ class Pancake < Formula
   sha256 "${sha256}"
   license "MIT"
 
-  depends_on "node@22"
+  depends_on "node@24"
 
   def install
     system "npm", "install", *std_npm_args
     bin.install Dir["#{libexec}/bin/*"]
-    bin.env_script_all_files libexec/"bin", PATH: "#{formula_opt_bin("node@22")}:$PATH"
+    bin.env_script_all_files libexec/"bin", PATH: "#{formula_opt_bin("node@24")}:$PATH"
   end
 
   test do
